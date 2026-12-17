@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "sample-living-room-20261217",
+    "title": "고요한 거실의 여유로운 휴식",
+    "promptEn": "A minimal modern interior in Seoul's Apgujeong style. A figure reclines on a sofa, with body weight supported by the hips and shoulders, one leg bent with the knee raised and the other foot resting on the floor. Long shot, three-quarter view, 85mm portrait lens, f/2.8 aperture, soft diffused lighting, natural skin tone, organic 35mm film grain, 16:9 widescreen aspect ratio, natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks, anatomically accurate hands, natural finger proportions, consistent facial and body proportions.",
+    "promptKo": "한국 압구정 스타일의 미니멀한 현대적 인테리어. 소파에 기대어 엉덩이와 어깨로 무게를 지탱하고, 한쪽 무릎은 세우고 다른 쪽 발은 바닥에 닿는 자세. 롱 샷, 45도 반측면, 85mm 인물 렌즈, f/2.8 조리개, 부드러운 확산광, 자연스러운 피부톤, 유기적인 35mm 필름 입자, 16:9 와이드 화면비, 자연스러운 아이보리 피부, 섬세한 모공, 사실적인 피부결, 머리카락 한 올 단위 디테일, 수염·수염 그림자·면도자국 없는 피부, 해부학적으로 정확한 손, 자연스러운 손가락 비율, 일관된 얼굴과 신체 비율.",
+    "note": "샘플 등록. 대화에 표시된 요청을 기반으로 재구성한 프롬프트입니다.",
+    "tags": [
+      "샘플",
+      "인물",
+      "압구정 인테리어",
+      "85mm",
+      "확산광",
+      "16:9"
+    ],
+    "image": "images/sample-living-room-20261217.png",
+    "aspectRatio": "16:9",
+    "createdAt": "2026-12-17T09:22:00.000Z"
+  }
+]
