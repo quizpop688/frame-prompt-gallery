@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://quizpop688.github.io https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>FRAME Studio · 이미지 프롬프트 갤러리</title>
+<style>
+:root{font-family:Inter,Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:#202120;background:#f7f7f5;font-size:16px;line-height:1.55;--line:#e5e5e0;--muted:#696b66;--accent:#275d4b;--white:#fff}*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #227657}button{cursor:pointer}button:disabled{cursor:wait;opacity:.55}a{color:inherit}.hide,[hidden]{display:none!important}.skip{position:absolute;top:-100px;left:12px;z-index:100;padding:12px;background:#fff}.skip:focus{top:12px}.shell{max-width:1480px;margin:auto;padding:0 40px}.header{background:#ffffffee;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;backdrop-filter:blur(18px)}.header-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-.04em;font-size:21px}.mark{width:29px;height:29px;border:2px solid var(--accent);border-radius:8px;display:grid;place-items:center;color:var(--accent);font-size:14px;letter-spacing:0}.nav{display:flex;gap:12px;align-items:center}.nav a{text-decoration:none;font-size:13px;color:var(--muted)}.btn{border:1px solid #d9ddd7;background:#fff;color:#333;border-radius:9px;min-height:42px;padding:9px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:650;text-decoration:none;white-space:nowrap}.btn:hover{background:#f0f2ee}.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary:hover{background:#194e3c}.subtle{border:0;background:transparent;color:var(--muted)}.hero{padding:58px 0 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:22px}.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.06;letter-spacing:-.07em;margin:0;font-weight:700}.hero p{margin:14px 0 0;color:var(--muted);font-size:16px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:24px}.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:10px}.field,.search,select{border:1px solid #dedfd9;border-radius:9px;background:white;color:#242624;min-height:44px;padding:10px 13px;width:100%}.search{width:min(36vw,300px);min-width:130px}select{width:auto;font-size:14px}.count{color:var(--muted);font-size:13px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px;padding-bottom:70px}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.card:hover{border-color:#bac7bb}.card-photo{display:block;width:100%;border:0;padding:0;background:#eaeae5;aspect-ratio:4/3;overflow:hidden}.card-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}.card-photo:hover img{transform:scale(1.025)}.card-body{padding:16px}.card h2{font-size:17px;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin:5px 0 12px}.snippet{font-size:13px;color:#535651;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.tag{font-size:11px;border-radius:20px;padding:3px 9px;background:#edf2ed;color:#375b45}.card-actions{display:flex;gap:6px;flex-wrap:wrap}.card-actions button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;font-size:12px}.empty{border:1px dashed #cfd4ca;border-radius:16px;min-height:315px;display:grid;place-items:center;padding:35px;text-align:center;background:#fafbf8;margin-bottom:60px}.empty-symbol{display:grid;place-items:center;margin:0 auto 18px;width:58px;height:58px;border:1px solid #d9e3d6;border-radius:15px;font-size:36px;color:var(--accent);background:#eef3ed}.empty h2{font-size:24px;letter-spacing:-.04em;margin:0 0 5px}.empty p{color:var(--muted);margin:0 0 20px}.status{color:var(--muted);font-size:13px;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}.status:empty{display:none}.error{color:#a23b31}.ok{color:#226148}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner a{color:#526453}dialog{padding:0;border:1px solid var(--line);border-radius:18px;color:#202120;background:#fff;width:min(880px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 25px 90px #2223}dialog::backdrop{background:#111a;backdrop-filter:blur(3px)}.dialog-top{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);gap:12px}.dialog-top h2{font-size:21px;letter-spacing:-.04em;margin:0}.close{font-weight:400;font-size:24px;min-width:42px;min-height:42px;border:0;background:#f3f4f1;border-radius:50%;line-height:1}.upload-content{padding:24px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px}.dropzone{display:grid;place-items:center;border:1px dashed #abbab0;border-radius:12px;background:#f3f6f1;min-height:240px;overflow:hidden;cursor:pointer;text-align:center;padding:16px;position:relative}.dropzone.drag{background:#daeade;border-color:#236347}.dropzone img{width:100%;max-height:340px;object-fit:contain;display:block}.dropzone input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}.dropzone:focus-within{outline:2px solid #227657;outline-offset:3px}.drop-copy span{display:block;font-size:28px;color:var(--accent)}.drop-copy strong{display:block;margin:8px 0 5px}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.form-group{margin-bottom:14px}.form-group label{font-weight:650;font-size:13px;display:block;margin-bottom:6px}.form-group textarea{min-height:110px;resize:vertical}.form-group .field{font-size:14px}.token{margin-top:18px}.token-box{background:#f7f8f5;border:1px solid var(--line);padding:13px;border-radius:10px}.token-box summary{font-size:13px;font-weight:650;cursor:pointer}.token-box ol{padding-left:20px;font-size:12px;color:var(--muted)}.publish-note{font-size:12px;color:var(--muted);margin:0}.dialog-bottom{border-top:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;bottom:0;background:#fff}.dialog-error{padding:0 24px;margin:0 0 10px}.viewer{width:min(1280px,calc(100vw - 24px));overflow:hidden}.viewer-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(275px,1fr);min-height:400px}.viewer-stage{background:#161916;position:relative;display:grid;place-items:center;min-height:360px}.viewer-stage img{max-width:100%;max-height:80dvh;object-fit:contain;display:block}.viewer-nav{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:12px;pointer-events:none}.viewer-nav button{pointer-events:auto;background:#fffdef;border:0;border-radius:50%;width:42px;height:42px;font-size:22px}.viewer-panel{padding:24px;overflow:auto;max-height:80dvh}.viewer-panel h2{font-size:25px;line-height:1.2;margin:0;overflow-wrap:anywhere}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}.prompt-head h3{margin:0;font-size:13px}.prompt{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f7f4;border-radius:8px;padding:12px;margin-top:8px}.viewer-close{position:absolute;z-index:1;top:12px;right:12px;background:#fff}.small{min-height:32px;padding:5px 9px;font-size:12px}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:760px){.shell{padding:0 18px}.hero{padding:35px 0 23px}.hero p{font-size:14px}.nav a{display:none}.header-inner{min-height:60px}.toolbar{flex-wrap:wrap;gap:10px}.toolbar-left,.toolbar-right{flex-wrap:wrap}.toolbar-right{width:100%}.search{flex:1;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:11px}.card h2{font-size:14px}.snippet{font-size:12px}.card-actions button{padding:4px 7px;font-size:11px}.upload-content{grid-template-columns:1fr;padding:18px;gap:16px}.dialog-top,.dialog-bottom{padding:16px 18px}.dialog-bottom{flex-wrap:wrap}.dialog-bottom .primary{width:100%}.viewer-layout{grid-template-columns:1fr;overflow:auto;max-height:calc(100dvh - 24px)}.viewer-stage{min-height:220px}.viewer-stage img{max-height:60dvh}.viewer-panel{max-height:none;padding:18px}.hero h1{font-size:47px}.empty{min-height:270px}.brand{font-size:18px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.toolbar-right{gap:6px}select{padding:9px}.hero h1{font-size:40px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="header"><div class="shell header-inner"><a class="brand" href="#"><span class="mark" aria-hidden="true">◩</span> FRAME Studio</a><nav class="nav" aria-label="주 메뉴"><a id="publicLink" href="https://quizpop688.github.io/frame-prompt-gallery/" target="_blank" rel="noopener noreferrer">공개 갤러리 ↗</a><button type="button" class="btn primary" id="addTop">＋ 이미지 등록</button></nav></div></header>
+<main class="shell" id="main">
+<section class="hero"><div><h1>Image Gallery</h1><p>이미지와 생성 프롬프트를 함께 보관하고 다시 활용하세요.</p></div></section>
+<div class="toolbar"><div class="toolbar-left"><span class="count" id="count">불러오는 중</span><button class="btn subtle small" type="button" id="refresh">새로고침</button></div><div class="toolbar-right"><label class="sr" for="search">제목, 프롬프트, 태그 검색</label><input class="search" id="search" type="search" placeholder="제목 · 프롬프트 검색"><label class="sr" for="sort">정렬</label><select id="sort"><option value="new">최신순</option><option value="old">오래된 순</option><option value="title">제목순</option></select></div></div>
+<p class="status" id="galleryStatus" role="status" aria-live="polite"></p>
+<div class="grid" id="gallery" hidden></div>
+<div class="empty" id="empty" hidden><div><div class="empty-symbol" aria-hidden="true">＋</div><h2 id="emptyTitle">첫 이미지를 등록하세요.</h2><p id="emptyText">이미지와 프롬프트를 입력하면 갤러리에 자동으로 추가됩니다.</p><button class="btn primary" id="addEmpty" type="button">이미지 등록</button></div></div>
+</main>
+<footer><div class="shell footer-inner"><span>FRAME Studio · GitHub Pages</span><a href="https://github.com/quizpop688/frame-prompt-gallery" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div></footer>
+<dialog id="upload" aria-labelledby="uploadTitle"><form id="uploadForm"><div class="dialog-top"><h2 id="uploadTitle">새 이미지 등록</h2><button class="close" id="cancelUpload" type="button" aria-label="닫기">×</button></div><div class="upload-content"><div><label class="dropzone" id="dropzone" for="imageFile"><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="이미지 선택" required><span class="drop-copy" id="dropCopy"><span aria-hidden="true">↑</span><strong>이미지를 끌어 놓거나 선택</strong><small>PNG, JPG, WebP, GIF · 최대 20MB</small></span><img id="preview" alt="등록할 이미지 미리 보기" hidden></label><p id="fileMeta" class="hint" aria-live="polite">원본 파일을 그대로 저장합니다.</p>
+<div class="form-group token"><label for="token">GitHub 액세스 토큰</label><input class="field" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required><p class="hint">이 페이지에서만 사용되며 브라우저 저장소에 기록하지 않습니다.</p></div>
+<details class="token-box"><summary>토큰 만들기</summary><ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained token 생성</a>을 엽니다.</li><li>리소스 소유자: quizpop688</li><li>저장소: frame-prompt-gallery만 선택</li><li>Repository permissions에서 Contents: Read and write를 선택하고 생성합니다.</li><li>발급된 토큰을 위 입력칸에 붙여넣습니다. 채팅에는 보내지 마세요.</li></ol></details></div>
+<div><div class="form-group"><label for="title">제목 (선택)</label><input class="field" id="title" maxlength="100" placeholder="비워두면 파일명에서 자동 생성"></div><div class="form-group"><label for="promptEn">영어 프롬프트</label><textarea class="field" id="promptEn" placeholder="생성에 사용한 영어 프롬프트를 붙여넣으세요."></textarea></div><div class="form-group"><label for="promptKo">한글 프롬프트</label><textarea class="field" id="promptKo" placeholder="한글 프롬프트 또는 번역문을 입력하세요."></textarea><p class="hint">두 언어 중 하나만 입력해도 등록됩니다.</p></div><div class="form-group"><label for="tags">태그 (선택)</label><input class="field" id="tags" placeholder="인물, 85mm, 자연광"></div><div class="form-group"><label for="note">메모 (선택)</label><textarea class="field" id="note" rows="2" style="min-height:64px" placeholder="촬영 설정이나 작업 기록"></textarea></div></div></div><p id="uploadStatus" class="dialog-error status" role="status" aria-live="polite"></p><div class="dialog-bottom"><p class="publish-note">등록한 이미지와 프롬프트는 공개 저장소 및 GitHub Pages에 게시됩니다.</p><button type="submit" class="btn primary" id="publish">GitHub에 등록</button></div></form></dialog>
+<dialog id="viewer" class="viewer" aria-label="이미지 상세 보기"><button type="button" class="close viewer-close" id="closeViewer" aria-label="닫기">×</button><div class="viewer-layout"><div class="viewer-stage"><img id="fullImage" alt=""><div class="viewer-nav"><button type="button" id="prev" aria-label="이전 이미지">‹</button><button type="button" id="next" aria-label="다음 이미지">›</button></div></div><aside class="viewer-panel"><h2 id="fullTitle"></h2><p class="meta" id="fullMeta"></p><div id="fullTags" class="tags"></div><section id="fullEnSection"><div class="prompt-head"><h3>영어 프롬프트</h3><button class="btn small" id="copyEn" type="button">복사</button></div><p id="fullEn" class="prompt"></p></section><section id="fullKoSection"><div class="prompt-head"><h3>한글 프롬프트</h3><button class="btn small" id="copyKo" type="button">복사</button></div><p id="fullKo" class="prompt"></p></section><section id="fullNoteSection"><h3>메모</h3><p id="fullNote" class="prompt"></p></section><a id="original" class="btn small" target="_blank" rel="noopener noreferrer">원본 이미지 ↗</a><p class="status" id="viewerStatus" role="status"></p></aside></div></dialog>
+<script>
+"use strict";
+const REPO="quizpop688/frame-prompt-gallery", BRANCH="main", API="https://api.github.com/repos/"+REPO, PATH="data/entries.json", PUBLIC="https://quizpop688.github.io/frame-prompt-gallery/";
+const $=id=>document.getElementById(id);
+const state={entries:[],visible:[],index:0,file:null,meta:null,previewUrl:"",busy:false,loading:false,fileTask:0,imageRefs:new Map()};
+const validImage=p=>typeof p==="string"&&/^images\/[\w.-]+\.(png|jpe?g|webp|gif)$/i.test(p);
+const imageUrl=p=>validImage(p)?(state.imageRefs.get(p)||((location.origin==="https://quizpop688.github.io")?PUBLIC:"https://raw.githubusercontent.com/"+REPO+"/"+BRANCH+"/")+p):"";
+const en=e=>e.promptEn||e.prompt||"",ko=e=>e.promptKo||"";
+const date=e=>{const d=new Date(e.createdAt);return Number.isNaN(d.valueOf())?"":d.toLocaleDateString("ko-KR")};
+const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
+function status(id,msg,kind=""){const x=$(id);x.textContent=msg;x.className=(id==="uploadStatus"?"dialog-error ":"")+"status "+kind}
+function base64Text(content){return new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\s/g,"")),c=>c.charCodeAt(0)))}
+async function api(path,{method="GET",token,body,noStore=true}={}){
+ const headers={Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+ if(token)headers.Authorization="Bearer "+token;
+ if(body!==undefined)headers["Content-Type"]="application/json";
+ const res=await fetch(API+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:noStore?"no-store":"default",credentials:"omit",redirect:"error"});
+ const json=await res.json().catch(()=>({}));
+ if(!res.ok){const e=new Error(({401:"토큰이 유효하지 않거나 만료되었습니다.",403:"저장소 쓰기 권한 또는 API 요청 한도를 확인하세요.",404:"저장소 또는 파일을 찾을 수 없습니다.",429:"API 요청 한도를 초과했습니다."})[res.status]||"GitHub 요청 실패 ("+res.status+"): "+(json.message||""));e.status=res.status;throw e}
+ return json;
+}
+async function readEntries(ref,token){
+ const obj=await api("/contents/"+PATH+"?ref="+encodeURIComponent(ref),{token});
+ if(obj.encoding!=="base64"||typeof obj.content!=="string")throw Error("갤러리 데이터 파일을 읽을 수 없습니다.");
+ const entries=JSON.parse(base64Text(obj.content));if(!Array.isArray(entries))throw Error("갤러리 데이터 형식이 올바르지 않습니다.");return entries;
+}
+async function load(){
+ if(state.loading)return;state.loading=true; $("refresh").disabled=true;
+ status("galleryStatus","갤러리를 불러오는 중입니다.");
+ try{
+ if(location.origin==="https://quizpop688.github.io"&&location.pathname.startsWith("/frame-prompt-gallery/")){
+  try{const response=await fetch(PUBLIC+PATH+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error();const entries=await response.json();if(!Array.isArray(entries))throw Error();state.entries=entries}
+  catch{state.entries=await readEntries(BRANCH)}
+ }else{state.entries=await readEntries(BRANCH)}
+ status("galleryStatus","");render();
+ }catch(e){status("galleryStatus","갤러리를 불러오지 못했습니다. "+e.message+" 새로고침으로 다시 시도하거나 이미지를 직접 등록할 수 있습니다.","error");render()}
+ finally{state.loading=false;$("refresh").disabled=false}
+}
+function render(){
+ const q=$("search").value.trim().toLocaleLowerCase(),sort=$("sort").value;
+ state.visible=state.entries.filter(e=>[e.title,en(e),ko(e),e.note,...(Array.isArray(e.tags)?e.tags:[])].join(" ").toLocaleLowerCase().includes(q));
+ state.visible.sort((a,b)=>sort==="title"?String(a.title||"").localeCompare(String(b.title||""),"ko"):sort==="old"?String(a.createdAt||"").localeCompare(String(b.createdAt||"")):String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+ $("count").textContent=state.visible.length+" / "+state.entries.length+"장";
+ $("gallery").replaceChildren();$("gallery").hidden=!state.visible.length;$("empty").hidden=!!state.visible.length;
+ $("emptyTitle").textContent=q?"검색 결과가 없습니다.":"첫 이미지를 등록하세요.";
+ $("emptyText").textContent=q?"다른 검색어를 입력해 보세요.":"이미지와 프롬프트를 입력하면 갤러리에 자동으로 추가됩니다.";
+ $("addEmpty").hidden=!!q;
+ state.visible.forEach((e,i)=>{
+ const card=node("article","card"),photo=node("button","card-photo"),img=node("img"),body=node("div","card-body");
+ photo.type="button";photo.setAttribute("aria-label",(e.title||"이미지")+" 상세 보기");img.alt=e.title||"생성 이미지";img.loading="lazy";if(validImage(e.image))img.src=imageUrl(e.image);photo.append(img);photo.onclick=()=>openViewer(i);
+ const title=node("h2","",e.title||"제목 없음"),meta=node("p","meta",[date(e),e.aspectRatio].filter(Boolean).join(" · ")),snippet=node("p","snippet",ko(e)||en(e)||"");
+ body.append(title,meta);if(snippet.textContent)body.append(snippet);
+ if(Array.isArray(e.tags)&&e.tags.length){const tags=node("div","tags");e.tags.forEach(t=>tags.append(node("span","tag",t)));body.append(tags)}
+ const actions=node("div","card-actions");
+ for(const [label,value] of [["EN 복사",en(e)],["KO 복사",ko(e)]]){if(!value)continue;const b=node("button","",label);b.type="button";b.onclick=()=>copy(value,b,label);actions.append(b)}
+ body.append(actions);card.append(photo,body);$("gallery").append(card);
+ })
+}
+async function copy(t,b,label){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(t);else{const area=node("textarea");area.value=t;area.style.position="fixed";area.style.opacity=0;(document.querySelector("dialog[open]")||document.body).append(area);area.select();const ok=document.execCommand("copy");area.remove();if(!ok)throw Error()}b.textContent="복사됨";setTimeout(()=>{b.textContent=label},1300)}catch{status($("viewer").open?"viewerStatus":"galleryStatus","복사하지 못했습니다. 상세 화면에서 직접 선택해 복사하세요.","error")}}
+function showViewer(){const e=state.visible[state.index];if(!e)return;$("fullImage").src=imageUrl(e.image);$("fullImage").alt=e.title||"생성 이미지";$("fullTitle").textContent=e.title||"제목 없음";$("fullMeta").textContent=[date(e),e.aspectRatio,(state.index+1)+" / "+state.visible.length].filter(Boolean).join(" · ");$("fullTags").replaceChildren(...(Array.isArray(e.tags)?e.tags:[]).map(t=>node("span","tag",t)));for(const [id,val] of [["En",en(e)],["Ko",ko(e)],["Note",e.note||""]]){$("full"+id).textContent=val;$("full"+id+"Section").hidden=!val}$("original").href=imageUrl(e.image);$("copyEn").textContent="복사";$("copyKo").textContent="복사";$("prev").disabled=state.visible.length<2;$("next").disabled=state.visible.length<2;status("viewerStatus","")}
+function openViewer(i){state.index=i;showViewer();$("viewer").showModal()}
+function move(d){state.index=(state.index+d+state.visible.length)%state.visible.length;showViewer()}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("closeViewer").onclick=()=>$("viewer").close();$("copyEn").onclick=()=>copy(en(state.visible[state.index]),$("copyEn"),"복사");$("copyKo").onclick=()=>copy(ko(state.visible[state.index]),$("copyKo"),"복사");
+$("viewer").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}});
+let touchX=null;document.querySelector(".viewer-stage").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX},{passive:true});document.querySelector(".viewer-stage").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].screenX-touchX;touchX=null;if(Math.abs(dx)>60&&state.visible.length>1)move(dx<0?1:-1)},{passive:true});
+$("search").oninput=render;$("sort").onchange=render;$("refresh").onclick=load;
+function openUpload(){status("uploadStatus","");$("upload").showModal()}
+$("addTop").onclick=openUpload;$("addEmpty").onclick=openUpload;
+$("cancelUpload").onclick=()=>{if(!state.busy){$("token").value="";$("upload").close()}};
+$("upload").addEventListener("cancel",e=>{if(state.busy)e.preventDefault();else $("token").value=""});
+function ratio(w,h){const pairs=[[9,16],[16,9],[3,2],[2,3],[4,3],[3,4],[1,1],[21,9],[4,5],[5,4]];const found=pairs.find(([a,b])=>Math.abs(w/h-a/b)/(a/b)<.015);if(found)return found.join(":");let a=w,b=h;while(b){const t=a%b;a=b;b=t}return w/a+":"+h/a}
+function realFormat(bytes){const a=new Uint8Array(bytes);if(a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71&&a[4]===13&&a[5]===10&&a[6]===26&&a[7]===10)return "png";if(a[0]===255&&a[1]===216&&a[2]===255)return "jpg";const s=String.fromCharCode(...a.slice(0,12));if(/^GIF8[79]a/.test(s))return "gif";if(s.startsWith("RIFF")&&s.slice(8,12)==="WEBP")return "webp";return ""}
+async function selectFile(file){const task=++state.fileTask;state.file=null;state.meta=null;$("publish").disabled=true;if(state.previewUrl){URL.revokeObjectURL(state.previewUrl);state.previewUrl=""}$("preview").hidden=true;$("dropCopy").hidden=false;$("fileMeta").textContent="원본 파일을 그대로 저장합니다.";if(!file){$("publish").disabled=false;return}status("uploadStatus","");let url="";try{
+ if(file.size>20*1024*1024)throw Error("파일은 20MB 이하여야 합니다.");
+ const ext=realFormat(await file.slice(0,12).arrayBuffer());if(!ext)throw Error("PNG, JPG, WebP, GIF 형식의 실제 이미지 파일을 선택하세요.");
+ url=URL.createObjectURL(file);const im=new Image();im.src=url;await im.decode();if(!im.naturalWidth||!im.naturalHeight)throw Error("이미지 정보를 읽을 수 없습니다.");
+ if(task!==state.fileTask){URL.revokeObjectURL(url);return}
+ state.previewUrl=url;state.file=file;state.meta={ext,width:im.naturalWidth,height:im.naturalHeight,ratio:ratio(im.naturalWidth,im.naturalHeight)};
+ $("preview").src=url;$("preview").hidden=false;$("dropCopy").hidden=true;$("fileMeta").textContent=file.name+" · "+state.meta.width+" × "+state.meta.height+" · "+state.meta.ratio+" · "+(file.size/1048576).toFixed(2)+"MB";
+ }catch(e){if(url)URL.revokeObjectURL(url);if(task===state.fileTask){$("imageFile").value="";status("uploadStatus",e.message,"error")}}finally{if(task===state.fileTask)$("publish").disabled=false}}
+$("imageFile").onchange=e=>selectFile(e.target.files[0]);const drop=$("dropzone");
+for(const type of ["dragenter","dragover"])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add("drag")});
+for(const type of ["dragleave","drop"])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove("drag")});
+drop.addEventListener("drop",e=>{const file=e.dataTransfer.files[0];if(!file)return;const dt=new DataTransfer();dt.items.add(file);$("imageFile").files=dt.files;selectFile(file)});
+function fileBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(Error("이미지를 읽지 못했습니다."));reader.readAsDataURL(file)})}
+async function commitEntry(entry,file,token){
+ const getHead=()=>api("/git/ref/heads/"+BRANCH,{token});
+ const content=await fileBase64(file);
+ let imageBlob;
+ for(let attempt=0;attempt<3;attempt++){
+  status("uploadStatus",attempt?"다른 등록과 충돌했습니다. 최신 목록을 다시 확인합니다…":"최신 갤러리 목록을 확인하고 있습니다…");
+  const head=(await getHead()).object.sha;
+  const [old,commit]=await Promise.all([readEntries(head,token),api("/git/commits/"+head,{token})]);
+  if(old.some(e=>e.id===entry.id))return {sha:head,entries:old};
+  status("uploadStatus","원본 이미지와 프롬프트를 저장하고 있습니다…");
+  if(!imageBlob)imageBlob=(await api("/git/blobs",{method:"POST",token,body:{content,encoding:"base64"}})).sha;
+  const updated=[entry,...old];
+  const tree=await api("/git/trees",{method:"POST",token,body:{base_tree:commit.tree.sha,tree:[{path:entry.image,mode:"100644",type:"blob",sha:imageBlob},{path:PATH,mode:"100644",type:"blob",content:JSON.stringify(updated,null,2)+"\n"}]}});
+  const next=await api("/git/commits",{method:"POST",token,body:{message:"Add gallery image: "+entry.title,tree:tree.sha,parents:[head]}});
+  try{await api("/git/refs/heads/"+BRANCH,{method:"PATCH",token,body:{sha:next.sha,force:false}});return {sha:next.sha,entries:updated}}
+  catch(e){let current;try{current=(await getHead()).object.sha;if(current===next.sha)return {sha:current,entries:updated}}catch{}if(attempt<2&&current&&current!==head)continue;throw e}
+ }
+ throw Error("동시에 등록된 항목이 많습니다. 다시 시도해 주세요.");
+}
+$("uploadForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(state.busy)return;
+ const file=state.file,meta=state.meta,token=$("token").value.trim(),promptEn=$("promptEn").value.trim(),promptKo=$("promptKo").value.trim();
+ if(!file||!meta){status("uploadStatus","이미지를 선택하세요.","error");return}if(!promptEn&&!promptKo){status("uploadStatus","영어 또는 한글 프롬프트를 입력하세요.","error");return}if(!token){status("uploadStatus","GitHub 토큰을 입력하세요.","error");return}
+ const id=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");
+ const title=($("title").value.trim()||file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ")).slice(0,100)||"새 이미지";
+ const entry={id,title,promptEn,promptKo,note:$("note").value.trim(),tags:[...new Set($("tags").value.split(",").map(t=>t.trim()).filter(Boolean))],image:"images/"+id+"."+meta.ext,aspectRatio:meta.ratio,createdAt:new Date().toISOString()};
+ state.busy=true;$("publish").disabled=true;$("cancelUpload").disabled=true;for(const el of $("uploadForm").querySelectorAll("input,textarea"))el.disabled=true;
+ try{const result=await commitEntry(entry,file,token);state.entries=result.entries;state.imageRefs.set(entry.image,"https://raw.githubusercontent.com/"+REPO+"/"+result.sha+"/"+entry.image);$("search").value="";$("sort").value="new";render();$("upload").close();$("uploadForm").reset();selectFile(null);status("galleryStatus","GitHub에 등록되었습니다. 공개 갤러리 배포에는 잠시 시간이 걸릴 수 있습니다.","ok");const link=node("a",""," 커밋 확인 ↗");link.href="https://github.com/"+REPO+"/commit/"+result.sha;link.target="_blank";link.rel="noopener noreferrer";$("galleryStatus").append(link);}
+ catch(err){status("uploadStatus","등록하지 못했습니다. "+err.message,"error")}
+ finally{$("token").value="";state.busy=false;$("publish").disabled=false;$("cancelUpload").disabled=false;for(const el of $("uploadForm").querySelectorAll("input,textarea"))el.disabled=false}
+});
+load();
+</script>
+</body>
+</html>
