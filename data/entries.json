@@ -1,5 +1,21 @@
 [
   {
+    "id": "1e63da21-b674-4067-b505-0ecbf7573c61",
+    "title": "감성적인 미니멀 실내 초상화",
+    "promptEn": "미니멀한 현대적 인테리어(한국 압구정스타일), Cowboy Shot, Three-Quarter View, 85mm Portrait Lens, f/2.8 Aperture, Soft Diffused Lighting, Pastel Tone, Kodak Portra 400, 9:16 Vertical Aspect Ratio, Seamless Cyclorama, 14–20mm Ultra-Wide Lens, natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks, anatomically accurate hands, natural finger proportions, consistent facial and body proportions.",
+    "promptKo": "",
+    "references": [
+      {
+        "image": "images/1e63da21-b674-4067-b505-0ecbf7573c61-ref-1.png"
+      }
+    ],
+    "note": "",
+    "tags": [],
+    "image": "images/1e63da21-b674-4067-b505-0ecbf7573c61.png",
+    "aspectRatio": "9:16",
+    "createdAt": "2026-12-17T12:11:27.286Z"
+  },
+  {
     "id": "sample-living-room-20261217",
     "title": "고요한 거실의 여유로운 휴식",
     "promptEn": "A minimal modern interior in Seoul's Apgujeong style. A figure reclines on a sofa, with body weight supported by the hips and shoulders, one leg bent with the knee raised and the other foot resting on the floor. Long shot, three-quarter view, 85mm portrait lens, f/2.8 aperture, soft diffused lighting, natural skin tone, organic 35mm film grain, 16:9 widescreen aspect ratio, natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks, anatomically accurate hands, natural finger proportions, consistent facial and body proportions.",
