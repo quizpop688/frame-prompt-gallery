@@ -1,5 +1,21 @@
 [
   {
+    "id": "79203de2-c12c-4a80-847a-b1b08130f020",
+    "title": "카메라설정-디지탈카메라 50mm f/1",
+    "promptEn": "Medium Full Shot, Dutch Angle, 50mm Standard Lens, f/1 Aperture, Natural Light, 6500K Overcast Light, Clean Digital Cinema, 16:9 Widescreen Aspect Ratio, natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks, anatomically accurate hands, natural finger proportions, consistent facial and body proportions.",
+    "promptKo": "",
+    "references": [
+      {
+        "image": "images/79203de2-c12c-4a80-847a-b1b08130f020-ref-1.png"
+      }
+    ],
+    "note": "",
+    "tags": [],
+    "image": "images/79203de2-c12c-4a80-847a-b1b08130f020.png",
+    "aspectRatio": "16:9",
+    "createdAt": "2026-12-20T07:23:58.820Z"
+  },
+  {
     "id": "1e63da21-b674-4067-b505-0ecbf7573c61",
     "title": "감성적인 미니멀 실내 초상화",
     "promptEn": "미니멀한 현대적 인테리어(한국 압구정스타일), Cowboy Shot, Three-Quarter View, 85mm Portrait Lens, f/2.8 Aperture, Soft Diffused Lighting, Pastel Tone, Kodak Portra 400, 9:16 Vertical Aspect Ratio, Seamless Cyclorama, 14–20mm Ultra-Wide Lens, natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks, anatomically accurate hands, natural finger proportions, consistent facial and body proportions.",
