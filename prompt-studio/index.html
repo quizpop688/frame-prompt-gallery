@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROMPT STUDIO — 당신의 장면을 완성하세요.</title>
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;margin:0;background:#1d1d1f;color:#f5f5f7;font:16px/1.5 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1584px;margin:auto;padding:clamp(44px,5vw,80px) 32px}
+strong{font-size:13px;letter-spacing:2px;color:#82c4ff}
+h1{font-size:clamp(30px,4.6vw,56px);letter-spacing:-.065em;line-height:1.24;margin:10px 0 14px}
+p{color:#c3c3ca;margin:0;font-size:18px;line-height:1.65}
+.layout{display:grid;grid-template-columns:1.16fr 1fr minmax(300px,.86fr);gap:22px;align-items:start;margin-top:36px}
+section,aside{background:#2c2c2e;padding:26px;border-radius:21px;min-width:0}
+aside{position:sticky;top:20px}
+label,h3{display:block;font-size:14px;font-weight:650;margin:0}
+textarea,select,input[type=text]{display:block;background:#3a3a3c;color:white;border:1px solid #56565a;border-radius:10px;font:inherit;font-weight:400;width:100%;padding:12px;margin-top:8px}
+textarea{font-size:16px;line-height:1.5;resize:vertical;margin-bottom:24px;min-height:74px}
+select{height:50px;font-size:14px;cursor:pointer}
+#settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tick,.row{display:flex;align-items:center;gap:10px}
+.tick{font-weight:400;margin:10px 0;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:#148afc;flex:none}
+button{background:#3a3a3c;border:1px solid #555559;border-radius:30px;color:white;font:inherit;font-size:14px;font-weight:650;padding:9px 17px;cursor:pointer;flex:none}
+button:hover{background:#49494d}
+:focus-visible{outline:2px solid #80c3ff;outline-offset:2px}
+#reset{margin-top:14px}.row{justify-content:space-between}
+h2{font-size:22px;letter-spacing:-.04em;margin:0}
+#output{background:#1d1d1f;padding:18px;border-radius:12px;line-height:1.8;overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap;margin:18px 0;min-height:135px;user-select:all}
+#clear{color:#8acaff;background:none;border:0;padding:6px}
+#count{font-weight:400;color:#bbb}
+#tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#tags button{max-width:100%;overflow-wrap:anywhere;padding:6px 12px;font-weight:400}
+#extra{margin:0;min-width:0;font-size:14px}
+small{display:block;color:#bcbcc1;line-height:1.6;margin-top:18px;font-size:13px}
+@media(max-width:1250px){
+ main{padding-inline:18px}
+ .layout{gap:14px}
+ section,aside{padding:18px}
+ #settings{gap:10px}
+ select{padding:6px}
+ h2{font-size:19px}
+}
+@media(max-width:1023px){
+ .layout{grid-template-columns:1.06fr 1fr;grid-template-rows:auto 1fr}
+ section{grid-row:span 2}
+ aside{position:static}
+}
+@media(max-width:820px){.layout{grid-template-columns:1fr;grid-template-rows:auto;gap:16px;margin-top:26px}main{padding:40px 18px}section,aside{padding:20px}section{grid-row:auto}p{font-size:16px}#settings{gap:12px}select{padding:7px}}
+@media(max-width:380px){#settings{grid-template-columns:1fr}section,aside{padding:15px}}
+.library h2{display:flex;align-items:center;gap:10px;min-height:41px;margin-bottom:18px}
+#total{font-size:15px;color:#94ccff;letter-spacing:0}
+#presetName{min-width:0;margin:0;font-size:15px}
+#save{background:#94ccff;color:#101c29;border-color:transparent}
+#save:hover{background:#b1dbff}
+#saved{max-height:clamp(230px,calc(100vh - 320px),590px);overflow:auto;margin-top:12px}
+.preset{padding:10px 0;border-bottom:1px solid #424244;flex-wrap:wrap}
+.preset span{flex:1 1 100px;overflow-wrap:anywhere;font-size:15px}
+.preset button{padding:6px 11px;font-size:13px}
+.danger{color:#ffb1ad;background:transparent}
+#notice{font-size:14px;color:#a6d5ff;overflow-wrap:anywhere}
+#notice:not(:empty){margin-top:10px}
+.library small{margin-top:8px}
+.preset{gap:2px;flex-wrap:nowrap;padding:7px 0}
+.preset span{min-width:0;margin-right:6px}
+.preset>button{display:grid;place-items:center;width:29px;height:30px;padding:0;border:0;border-radius:7px;background:transparent;color:#c8c8ce}
+.preset>button:first-of-type{color:#94ccff}
+.preset>button.danger{color:#ffaaa6}
+.preset>button:hover,.preset>button:focus-visible{background:#454549}
+.preset>button svg{width:15px;height:15px}
+.preset form button{padding:6px 4px}
+.preset input[type=text]{margin:0;min-width:0;flex:1 1 115px;font-size:15px}
+.preset form{width:100%;gap:6px}
+.preset form button{flex:0 0 48px}
+
+</style>
+<main id="builder">
+<strong>PROMPT STUDIO</strong>
+<h1>당신의 장면을 완성하세요.</h1>
+<p>촬영 조건을 조합하고, 생성된 프롬프트를 복사해 이미지 또는 영상 생성에 사용하세요.</p>
+<div class="layout">
+<section aria-label="촬영 조건">
+<label>피사체<textarea id="subject" rows="3"></textarea></label>
+<label>배경 · 상황<textarea id="environment" rows="2" placeholder="e.g. luxury spa interior, reflected water"></textarea></label>
+<div id="settings"></div>
+<label class="tick"><input type="checkbox" id="skin" checked>피부와 머릿결 디테일 / 수염자국 제외</label>
+<label class="tick"><input type="checkbox" id="anatomy" checked>자연스러운 손과 인체 비율</label>
+<button id="reset">기본값으로 재설정</button>
+</section>
+<aside>
+<div class="row"><h2>영문 프롬프트</h2><button id="copy" aria-live="polite">전체 복사</button></div>
+<div id="output" tabindex="0"></div>
+<div class="row"><h3>추가한 용어 <span id="count">0</span></h3><button id="clear">지우기</button></div>
+<div id="tags"></div>
+<form class="row"><input type="text" id="extra" aria-label="추가 용어" placeholder="영문 용어 직접 입력"><button>추가</button></form>
+<small>조명, 렌즈, 각도의 표현이 서로 모순되지 않도록 확인하세요. 생성 결과는 사용하는 모델과 참조 이미지에 따라 달라집니다.</small>
+</aside>
+<aside class="library" aria-label="저장한 설정">
+<h2>저장한 설정 <span id="total">0</span></h2>
+<form id="presets" class="row">
+<input type="text" id="presetName" aria-label="설정 이름" placeholder="설정 이름" maxlength="60" autocomplete="off" required>
+<button id="save">설정 저장</button>
+</form>
+<div id="notice" role="status"></div>
+<div id="saved"></div>
+<small>피사체, 배경, 촬영 조건과 추가한 용어가 이 브라우저에만 저장됩니다.</small>
+</aside>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=[
+['샷 크기','카우보이 샷|Cowboy Shot','익스트림 롱 샷|Extreme Long Shot','롱 샷|Long Shot','와이드 샷|Wide Shot','풀 샷|Full Shot','미디엄 풀 샷|Medium Full Shot','미디엄 샷|Medium Shot','미디엄 클로즈업|Medium Close-Up','클로즈업|Close-Up','익스트림 클로즈업|Extreme Close-Up','디테일 샷|Detail Shot','투 샷|Two Shot','오버 더 숄더 샷|Over-the-Shoulder Shot'],
+['카메라 각도','반측면|Three-Quarter View',
+ '반측면 (좌)|Front three-quarter view from the subject’s left',
+ '반측면 (우)|Front three-quarter view from the subject’s right',
+ '정면|Front View','측면|Profile View','후면|Rear View',
+ '3/4 후면|Rear Three-Quarter View',
+ '3/4 후면 (좌)|Rear three-quarter view from the subject’s left',
+ '3/4 후면 (우)|Rear three-quarter view from the subject’s right',
+ '눈높이|Eye-Level Angle','로우 앵글|Low Angle','하이 앵글|High Angle','탑 뷰|Top-Down View','버드 아이 뷰|Bird’s-Eye View','웜 아이 뷰|Worm’s-Eye View','더치 앵글|Dutch Angle'],
+['렌즈','85mm 인물|85mm Portrait Lens','14mm 초광각|14mm Ultra-Wide Lens','18mm 초광각|18mm Ultra-Wide Lens','24mm 광각|24mm Wide-Angle Lens','28mm 광각|28mm Wide-Angle Lens','35mm 광각|35mm Wide-Angle Lens','50mm 표준|50mm Standard Lens','70mm 준망원|70mm Short Telephoto Lens','100mm 매크로|100mm Macro Lens','135mm 망원|135mm Telephoto Lens','200mm 망원|200mm Telephoto Lens','어안 렌즈|Fisheye Lens','아나모픽 렌즈|Anamorphic Lens','틸트 시프트|Tilt-Shift Lens'],
+['조리개',...[2.8,1,1.2,1.4,1.8,2,4,5.6,8,11,16,22].map(n=>'f/'+n+' 조리개|f/'+n+' Aperture')],
+['조명','바운스 조명|Bounce Lighting','자연광|Natural Light','부드러운 조명|Soft Lighting','강한 직사광|Hard Lighting','정면광|Front Lighting','측면광|Side Lighting','역광|Backlighting','림 라이트|Rim Lighting','탑 라이트|Top Lighting','렘브란트 조명|Rembrandt Lighting','버터플라이 조명|Butterfly Lighting','분할 조명|Split Lighting','삼점 조명|Three-Point Lighting','하이 키|High-Key Lighting','로우 키|Low-Key Lighting','볼류메트릭 조명|Volumetric Lighting','네온 조명|Neon Lighting','골든 아워|Golden Hour Lighting'],
+['색감','3200K 텅스텐|3200K Tungsten Light','2000K 촛불|2000K Candlelight','4000K 중성광|4000K Neutral Light','5600K 주광|5600K Daylight','6500K 흐린 날|6500K Overcast Light','따뜻한 톤|Warm Tones','차가운 톤|Cool Tones','틸 앤 오렌지|Teal and Orange Color Grade','파스텔|Pastel Colors','저채도|Desaturated Colors','고채도|Saturated Colors','흑백|Black and White','세피아|Sepia Tone'],
+['필름 룩','깨끗한 디지털 시네마|Clean Digital Cinema','35mm 필름|35mm Film Look','16mm 필름|16mm Film Look','슈퍼 8|Super 8 Film Look','아날로그 필름|Analog Film Look','필름 그레인|Fine Film Grain','빈티지 필름|Vintage Film Look','필름 누아르|Film Noir','블리치 바이패스|Bleach Bypass','즉석 필름|Instant Film Look','코닥 포트라 400|Kodak Portra 400','코닥 비전3 500T|Kodak Vision3 500T','후지 벨비아|Fujifilm Velvia'],
+['화면비','가로 16:9|16:9 Widescreen Aspect Ratio','세로 9:16|9:16 Vertical Aspect Ratio','정사각형 1:1|1:1 Square Aspect Ratio','가로 4:3|4:3 Aspect Ratio','세로 4:5|4:5 Portrait Aspect Ratio','가로 3:2|3:2 Aspect Ratio','세로 2:3|2:3 Portrait Aspect Ratio','세로 3:4|3:4 Portrait Aspect Ratio','시네마 21:9|21:9 Cinematic Aspect Ratio','시네마 2.39:1|2.39:1 Cinematic Aspect Ratio']
+];
+const defaults={'렌즈':'50mm Standard Lens','조리개':'f/1 Aperture','조명':'Natural Light','색감':'5600K Daylight'};
+const selects=fields.map(([name,...items])=>{
+ const label=document.createElement('label'),select=document.createElement('select');
+ label.append(name,select);
+ if(name==='카메라 각도'){
+  const hint=document.createElement('span');
+  hint.textContent=' (화면 기준)';
+  hint.title='좌는 화면 왼쪽, 우는 화면 오른쪽을 향합니다.';
+  hint.style.cssText='font-size:12px;color:#bcbcc1;font-weight:400';
+  label.insertBefore(hint,select);
+ }
+ for(const item of [...items,'선택 안 함|'])select.add(new Option(...item.split('|')));
+ select.dataset.initial=defaults[name]??select.options[0].value;
+ select.value=select.dataset.initial;
+ $('settings').append(label);return select;
+});
+const terms=new Set();
+// Keep saved angle values stable and describe the visible direction when generating text.
+function screenAngle(value){
+ const match=/^(Front|Rear) three-quarter view from the subject’s (left|right)$/.exec(value);
+ if(!match)return value;
+ const [,view,side]=match;
+ const pose=view==='Rear'?'back visible, head and torso turned diagonally away from the camera':'face and chest visible, head and torso turned 45 degrees from facing the camera';
+ return view+' three-quarter view, '+pose+' toward the '+side+' edge of the frame (screen-'+side+'), nose pointing toward the '+side+' side of the image';
+}
+function buildPrompt(item){
+ const parts=[item.subject,item.environment,...item.choices.map((value,i)=>i===1?screenAngle(value):value),...item.terms];
+ if(item.skin)parts.push('natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks');
+ if(item.anatomy)parts.push('anatomically accurate hands, natural finger proportions, consistent facial and body proportions');
+ const result=parts.map(x=>x.trim().replace(/[,\s]+$/,'')).filter(Boolean).join(', ');
+ return result&&!/[.!?。]$/.test(result)?result+'.':result;
+}
+function render(){
+ const result=buildPrompt(snapshot());
+ $('output').textContent=result;
+ $('copy').disabled=!result;$('copy').textContent='전체 복사';
+}
+function refresh(){
+ $('count').textContent=terms.size;$('tags').replaceChildren();
+ for(const t of terms){
+ const b=document.createElement('button');b.textContent=t+' ×';b.setAttribute('aria-label',t+' 삭제');
+ b.onclick=()=>{terms.delete(t);refresh()};$('tags').append(b);
+ }render();
+}
+document.querySelector('section').oninput=render;
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();$('extra').value.split(/[,，]/).map(x=>x.trim()).filter(Boolean).forEach(x=>terms.add(x));
+ $('extra').value='';refresh();$('extra').focus();
+};
+$('clear').onclick=()=>{terms.clear();refresh()};
+$('reset').onclick=()=>{
+ $('presetName').value='';$('notice').textContent='';
+ $('subject').value=$('environment').value=$('extra').value='';
+ selects.forEach(s=>s.value=s.dataset.initial);$('skin').checked=$('anatomy').checked=true;
+ terms.clear();refresh();
+};
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);return true}
+ catch{
+  const field=document.createElement('textarea');
+  field.readOnly=true;field.value=value;
+  field.style.cssText='position:fixed;left:-9999px;top:0';
+  const previous=document.activeElement;
+  document.body.append(field);field.select();
+  try{return document.execCommand('copy')}catch{return false}
+  finally{field.remove();previous?.focus({preventScroll:true})}
+ }
+}
+let timer;
+$('copy').onclick=async()=>{
+ const ok=await copyText($('output').textContent);
+ if(!ok)getSelection().selectAllChildren($('output'));
+ $('copy').textContent=ok?'복사 완료':'Ctrl+C로 복사';
+ clearTimeout(timer);timer=setTimeout(()=>$('copy').textContent='전체 복사',2200);
+};
+async function copyPreset(item){
+ const value=buildPrompt(item);
+ if(!value){$('notice').textContent='복사할 내용이 없습니다.';return}
+ if(await copyText(value)){
+  $('notice').textContent='‘'+item.name+'’ 프롬프트를 복사했습니다.';
+ }else{
+  $('notice').textContent='아래 내용을 선택해 복사하세요.';
+  const field=document.createElement('textarea');
+  field.readOnly=true;field.value=value;field.setAttribute('aria-label','복사할 프롬프트');
+  $('notice').append(field);field.select();
+ }
+}
+const storageKey='prompt-studio.presets.v1';
+function snapshot(){
+ return {subject:$('subject').value,environment:$('environment').value,
+ choices:selects.map(s=>s.value),skin:$('skin').checked,anatomy:$('anatomy').checked,terms:[...terms]};
+}
+function loadPreset(item){
+ $('subject').value=item.subject;$('environment').value=item.environment;
+ selects.forEach((s,i)=>{s.value=item.choices[i];if(s.selectedIndex<0)s.value=s.dataset.initial});
+ $('skin').checked=item.skin;$('anatomy').checked=item.anatomy;
+ terms.clear();item.terms.forEach(t=>terms.add(t));$('extra').value='';
+ $('presetName').value=item.name;refresh();
+ $('notice').textContent='‘'+item.name+'’ 설정을 불러왔습니다.';
+}
+function readPresets(){
+ const items=JSON.parse(localStorage.getItem(storageKey)??'[]');
+ if(!Array.isArray(items)||items.some(i=>!i||typeof i.name!=='string'||!Array.isArray(i.choices)||!Array.isArray(i.terms)))throw Error();
+ return items;
+}
+function editName(item,row){
+ const form=document.createElement('form');
+ form.className='row';
+ form.innerHTML='<input type="text" maxlength="60" aria-label="새 설정 이름" autocomplete="off"><button>저장</button><button type="button">취소</button>';
+ const field=form.querySelector('input');
+ field.value=item.name;
+ const original=[...row.children];
+ function cancel(){
+  row.replaceChildren(...original);
+  row.querySelector('.rename').focus();
+  $('notice').textContent='';
+ }
+ form.lastElementChild.onclick=cancel;
+ form.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing)cancel()};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const name=field.value.trim();
+  if(name===item.name)return cancel();
+  if(!name){$('notice').textContent='새 이름을 입력하세요.';field.focus();return}
+  try{
+   const items=readPresets();
+   if(items.some(i=>i.name===name)){
+    $('notice').textContent='이미 사용 중인 이름입니다. 다른 이름을 입력하세요.';
+    field.select();return;
+   }
+   const index=items.findIndex(i=>i.name===item.name);
+   if(index<0){showSaved();$('notice').textContent='기존 설정을 찾을 수 없습니다.';return}
+   items[index].name=name;
+   localStorage.setItem(storageKey,JSON.stringify(items));
+   if($('presetName').value===item.name)$('presetName').value=name;
+   showSaved();
+   $('saved').querySelectorAll('.rename')[index]?.focus();
+   $('notice').textContent='설정 이름을 ‘'+name+'’으로 변경했습니다.';
+  }catch{$('notice').textContent='이름을 저장하지 못했습니다. 브라우저 저장 권한을 확인하세요.'}
+ };
+ $('notice').textContent='';
+ row.replaceChildren(form);field.focus();field.select();
+}
+const icons={
+ '복사하기':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>',
+ '불러오기':'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>',
+ '이름 수정':'<path d="m3 21 1-5L17 3a2.83 2.83 0 0 1 4 4L8 20zM14 6l4 4"/>',
+ '삭제':'<path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14M10 10v7m4-7v7"/>'
+};
+function showSaved(){
+ try{
+ const items=readPresets();
+ $('total').textContent=items.length;$('saved').replaceChildren();
+ for(const item of items){
+  const row=document.createElement('div'),title=document.createElement('span');
+  row.className='preset row';title.textContent=item.name;row.append(title);
+  function action(label,fn,danger=false){
+   const button=document.createElement('button');button.title=label;
+   button.setAttribute('aria-label',label);
+   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[label]+'</svg>';
+   if(danger)button.className='danger';
+   button.onclick=fn;row.append(button);
+  }
+  action('복사하기',()=>copyPreset(item));
+  action('불러오기',()=>loadPreset(item));
+  action('이름 수정',()=>editName(item,row));
+  row.lastElementChild.className='rename';
+  action('삭제',()=>changePreset(item,true),true);
+  $('saved').append(row);
+ }
+ }catch{$('notice').textContent='저장한 설정을 읽을 수 없습니다. 브라우저의 저장소 이용 여부를 확인하세요.'}
+}
+function changePreset(item,remove=false){
+ try{
+ const items=readPresets(),exists=items.some(i=>i.name===item.name);
+ if(remove&&!exists){showSaved();return}
+ if(exists&&!confirm('‘'+item.name+'’ 설정을 '+(remove?'삭제할까요?':'현재 설정으로 덮어쓸까요?')))return;
+ const next=items.filter(i=>i.name!==item.name);
+ if(!remove)next.unshift(item);
+ localStorage.setItem(storageKey,JSON.stringify(next));
+ if(remove&&$('presetName').value===item.name)$('presetName').value='';
+ showSaved();$('saved').scrollTop=0;
+ $('notice').textContent='‘'+item.name+'’ 설정을 '+(remove?'삭제했습니다.':'저장했습니다.');
+ }catch{$('notice').textContent='변경 사항을 저장하지 못했습니다. 브라우저의 저장 공간과 권한을 확인하세요.'}
+}
+$('presets').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('presetName').value.trim();
+ if(!name){$('notice').textContent='설정 이름을 입력하세요.';$('presetName').focus();return}
+ $('presetName').value=name;
+ changePreset({name,...snapshot()});
+};
+window.addEventListener('storage',e=>{if(e.key===storageKey||e.key===null)showSaved()});
+refresh();showSaved();
+</script>
+</html>
+
