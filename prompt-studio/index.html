@@ -18,11 +18,13 @@ label,h3{display:block;font-size:14px;font-weight:650;margin:0}
 textarea,select,input[type=text]{display:block;background:#3a3a3c;color:white;border:1px solid #56565a;border-radius:10px;font:inherit;font-weight:400;width:100%;padding:12px;margin-top:8px}
 textarea{font-size:16px;line-height:1.5;resize:vertical;margin-bottom:24px;min-height:74px}
 select{height:50px;font-size:14px;cursor:pointer}
-#settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
-#settings label:first-child{grid-column:1/-1}
+#settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px;container-type:inline-size}
+#settings label:first-child,#settings label:last-child{grid-column:1/-1}
 #settings label{min-width:0;align-self:end;container-type:inline-size}
 #settings label span{font-size:12px;color:#bcbcc1;font-weight:400;white-space:nowrap}
 @container(max-width:165px){#settings label span{display:block}}
+@container(max-width:500px){#settings .film-control{grid-column:1/-1}}
+@container(max-width:335px){#settings select{font-size:13px;padding-inline:6px}}
 .tick,.row{display:flex;align-items:center;gap:10px}
 .tick{font-weight:400;margin:10px 0;cursor:pointer}
 input[type=checkbox]{width:18px;height:18px;accent-color:#148afc;flex:none}
@@ -125,6 +127,7 @@ small{display:block;color:#bcbcc1;line-height:1.6;margin-top:18px;font-size:13px
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const bodies=(label,...models)=>({label,items:models.map(model=>model+'|shot on '+model)});
 const fields=[
 ['샷 크기','카우보이 샷|Cowboy Shot','익스트림 롱 샷|Extreme Long Shot','롱 샷|Long Shot','와이드 샷|Wide Shot','풀 샷|Full Shot','미디엄 풀 샷|Medium Full Shot','미디엄 샷|Medium Shot','미디엄 클로즈업|Medium Close-Up','클로즈업|Close-Up','익스트림 클로즈업|Extreme Close-Up','디테일 샷|Detail Shot','투 샷|Two Shot','오버 더 숄더 샷|Over-the-Shoulder Shot'],
 ['카메라 각도','반측면|Three-Quarter View',
@@ -145,13 +148,56 @@ const fields=[
 ['렌즈','85mm 인물|85mm Portrait Lens','14mm 초광각|14mm Ultra-Wide Lens','18mm 초광각|18mm Ultra-Wide Lens','24mm 광각|24mm Wide-Angle Lens','28mm 광각|28mm Wide-Angle Lens','35mm 광각|35mm Wide-Angle Lens','50mm 표준|50mm Standard Lens','70mm 준망원|70mm Short Telephoto Lens','100mm 매크로|100mm Macro Lens','135mm 망원|135mm Telephoto Lens','200mm 망원|200mm Telephoto Lens','어안 렌즈|Fisheye Lens','아나모픽 렌즈|Anamorphic Lens','틸트 시프트|Tilt-Shift Lens'],
 ['조리개',...[2.8,1,1.2,1.4,1.8,2,4,5.6,8,11,16,22].map(n=>'f/'+n+' 조리개|f/'+n+' Aperture')],
 ['조명','바운스 조명|Bounce Lighting','자연광|Natural Light','부드러운 조명|Soft Lighting','강한 직사광|Hard Lighting','정면광|Front Lighting','측면광|Side Lighting','역광|Backlighting','림 라이트|Rim Lighting','탑 라이트|Top Lighting','렘브란트 조명|Rembrandt Lighting','버터플라이 조명|Butterfly Lighting','분할 조명|Split Lighting','삼점 조명|Three-Point Lighting','하이 키|High-Key Lighting','로우 키|Low-Key Lighting','볼류메트릭 조명|Volumetric Lighting','네온 조명|Neon Lighting','골든 아워|Golden Hour Lighting'],
-['색감','3200K 텅스텐|3200K Tungsten Light','2000K 촛불|2000K Candlelight','4000K 중성광|4000K Neutral Light','5600K 주광|5600K Daylight','6500K 흐린 날|6500K Overcast Light','따뜻한 톤|Warm Tones','차가운 톤|Cool Tones','틸 앤 오렌지|Teal and Orange Color Grade','파스텔|Pastel Colors','저채도|Desaturated Colors','고채도|Saturated Colors','흑백|Black and White','세피아|Sepia Tone'],
+['색감',
+ {label:'광원 · 색온도',items:[
+  '2000K 촛불|2000K Candlelight','2700K 전구색|2700K warm incandescent light',
+  '3200K 텅스텐|3200K Tungsten Light','4000K 중성광|4000K Neutral Light',
+  '5600K 주광|5600K Daylight','6500K 흐린 날|6500K Overcast Light',
+  '7500K 그늘|7500K cool open shade']},
+ {label:'야간 · 자연광',items:[
+  '어두운 밤|dark night, very low ambient light, deep near-black shadows with subtle detail, sparse dim highlights',
+  '달 없는 밤|moonless night, barely visible silhouettes against a faint horizon glow',
+  '별빛 밤|starlit night, deep indigo tones and faint silver highlights',
+  '푸른 달빛|cool blue moonlight, deep navy shadows and soft blue edges',
+  '은빛 보름달|silvery full moonlight, pale highlights and long defined shadows',
+  '흐린 밤|overcast night, diffuse charcoal tones and muted shadow contrast',
+  '새벽녘|pre-dawn light, blue-violet shadows with a thin warm glow on the horizon']},
+ {label:'야간 · 인공광',items:[
+  '도시의 밤|night city palette, deep neutral blacks and isolated pools of light',
+  '주황빛 가로등|sodium-vapor streetlights at night, amber highlights and muted colors',
+  '차가운 가로등|cool white LED streetlights at night, steel-blue shadows',
+  '네온 야경|neon night palette, cyan and magenta reflections against deep blacks',
+  '텅스텐 실내 야경|night interior, warm tungsten practicals with dark falloff',
+  '창밖 달빛과 실내등|cool moonlight through windows mixed with warm interior lamps at night',
+  '녹색 형광등|dim fluorescent light at night, subtle green cast and gray shadows']},
+ {label:'낮 · 해질녘',items:[
+  '맑은 한낮|clear midday sun, neutral whites and crisp shadow contrast',
+  '골든 아워|golden hour, honey-colored highlights and warm midtones',
+  '노을|sunset palette, coral highlights and violet shadows',
+  '블루 아워|blue hour at dusk, cobalt ambient light with a faint warm horizon']},
+ {label:'컬러 그레이딩',items:[
+  '따뜻한 톤|Warm Tones','차가운 톤|Cool Tones','틸 앤 오렌지|Teal and Orange Color Grade',
+  '파스텔|Pastel Colors','저채도|Desaturated Colors','고채도|Saturated Colors',
+  '흑백|Black and White','세피아|Sepia Tone','매트 블랙|matte grade with gently lifted blacks',
+  '실버 블리치|cool silver highlights, restrained saturation and dense blacks',
+  '저조도 누아르|low-key noir grade, deep blacks and narrow bands of bright highlights']}],
 ['필름 룩','깨끗한 디지털 시네마|Clean Digital Cinema','35mm 필름|35mm Film Look','16mm 필름|16mm Film Look','슈퍼 8|Super 8 Film Look','아날로그 필름|Analog Film Look','필름 그레인|Fine Film Grain','빈티지 필름|Vintage Film Look','필름 누아르|Film Noir','블리치 바이패스|Bleach Bypass','즉석 필름|Instant Film Look','코닥 포트라 400|Kodak Portra 400','코닥 비전3 500T|Kodak Vision3 500T','후지 벨비아|Fujifilm Velvia'],
+['카메라 바디',
+ bodies('시네마 · ARRI','ARRI ALEXA 35','ARRI ALEXA Mini LF','ARRI ALEXA LF'),
+ bodies('시네마 · Sony','Sony VENICE 2','Sony BURANO','Sony FX6','Sony FX3'),
+ bodies('시네마 · RED','RED V-RAPTOR [X]','RED KOMODO-X'),
+ bodies('시네마 · Blackmagic Design','Blackmagic URSA Cine 12K LF','Blackmagic PYXIS 6K'),
+ bodies('시네마 · Canon','Canon EOS C400','Canon EOS C80'),
+ bodies('풀프레임 미러리스','Sony α7S III','Sony α1 II','Canon EOS R5 Mark II','Nikon Z 8','Nikon Z 9'),
+ bodies('APS-C 미러리스','Fujifilm X-H2S','Fujifilm X-T5'),
+ bodies('중형 미러리스','Fujifilm GFX100 II','Fujifilm GFX100S II')],
 ['화면비','가로 16:9|16:9 Widescreen Aspect Ratio','세로 9:16|9:16 Vertical Aspect Ratio','정사각형 1:1|1:1 Square Aspect Ratio','가로 4:3|4:3 Aspect Ratio','세로 4:5|4:5 Portrait Aspect Ratio','가로 3:2|3:2 Aspect Ratio','세로 2:3|2:3 Portrait Aspect Ratio','세로 3:4|3:4 Portrait Aspect Ratio','시네마 21:9|21:9 Cinematic Aspect Ratio','시네마 2.39:1|2.39:1 Cinematic Aspect Ratio']
 ];
-const defaults={'인물 얼굴 방향':'','렌즈':'50mm Standard Lens','조리개':'f/1 Aperture','조명':'Natural Light','색감':'5600K Daylight'};
+const defaults={'인물 얼굴 방향':'','카메라 바디':'','렌즈':'50mm Standard Lens','조리개':'f/1 Aperture','조명':'Natural Light','색감':'5600K Daylight'};
+const controls=new Map();
 const selects=fields.map(([name,...items])=>{
  const label=document.createElement('label'),select=document.createElement('select');
+ if(name==='필름 룩'||name==='카메라 바디')label.className='film-control';
  label.append(name,select);
  if(name==='카메라 각도'||name==='인물 얼굴 방향'){
   const face=name==='인물 얼굴 방향';
@@ -160,15 +206,26 @@ const selects=fields.map(([name,...items])=>{
   hint.title=face?'인물 본인의 왼쪽과 오른쪽을 기준으로 얼굴 방향만 지정합니다.':'좌는 화면 왼쪽, 우는 화면 오른쪽을 향합니다.';
   label.insertBefore(hint,select);
  }
- for(const item of [...items,'선택 안 함|'])select.add(new Option(...item.split('|')));
+ controls.set(name,select);
+ const grouped=typeof items[0]==='object';
+ if(grouped)select.add(new Option('선택 안 함',''));
+ for(const item of items){
+  if(typeof item==='string'){select.add(new Option(...item.split('|')));continue}
+  const group=document.createElement('optgroup');
+  group.label=item.label;
+  for(const option of item.items)group.append(new Option(...option.split('|')));
+  select.append(group);
+ }
+ if(!grouped)select.add(new Option('선택 안 함',''));
  select.dataset.initial=defaults[name]??select.options[0].value;
  select.value=select.dataset.initial;
  $('settings').append(label);return select;
 });
 const terms=new Set();
-// Keep the original eight choices in their saved order, with face direction stored separately.
-const faceSelect=selects[2];
-const cameraSelects=selects.filter(select=>select!==faceSelect);
+// Keep the eight original slots stable regardless of where newer controls appear.
+const faceSelect=controls.get('인물 얼굴 방향');
+const bodySelect=controls.get('카메라 바디');
+const cameraSelects=['샷 크기','카메라 각도','렌즈','조리개','조명','색감','필름 룩','화면비'].map(name=>controls.get(name));
 function screenAngle(value){
  const match=/^(Front|Rear) three-quarter view from the subject’s (left|right)$/.exec(value);
  if(!match)return value;
@@ -178,7 +235,7 @@ function screenAngle(value){
 }
 function buildPrompt(item){
  const [shot,angle,...rest]=item.choices;
- const parts=[item.subject,item.environment,shot,screenAngle(angle),item.faceDirection??'',...rest,...item.terms];
+ const parts=[item.subject,item.environment,shot,screenAngle(angle),item.faceDirection??'',item.cameraBody??'',...rest,...item.terms];
  if(item.skin)parts.push('natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks');
  if(item.anatomy)parts.push('anatomically accurate hands, natural finger proportions, consistent facial and body proportions');
  const result=parts.map(x=>x.trim().replace(/[,\s]+$/,'')).filter(Boolean).join(', ');
@@ -247,13 +304,14 @@ async function copyPreset(item){
 const storageKey='prompt-studio.presets.v1';
 function snapshot(){
  return {subject:$('subject').value,environment:$('environment').value,
- choices:cameraSelects.map(s=>s.value),faceDirection:faceSelect.value,
+ choices:cameraSelects.map(s=>s.value),faceDirection:faceSelect.value,cameraBody:bodySelect.value,
  skin:$('skin').checked,anatomy:$('anatomy').checked,terms:[...terms]};
 }
 function loadPreset(item){
  $('subject').value=item.subject;$('environment').value=item.environment;
  cameraSelects.forEach((s,i)=>{s.value=item.choices[i];if(s.selectedIndex<0)s.value=s.dataset.initial});
  faceSelect.value=item.faceDirection??'';
+ bodySelect.value=item.cameraBody??'';
  $('skin').checked=item.skin;$('anatomy').checked=item.anatomy;
  terms.clear();item.terms.forEach(t=>terms.add(t));$('extra').value='';
  $('presetName').value=item.name;refresh();
