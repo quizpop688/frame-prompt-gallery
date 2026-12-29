@@ -38,6 +38,10 @@ body:has(#look-dialog[open]){overflow:hidden}
 #look-dialog h2{margin-right:auto;font-size:19px}
 #look-dialog header button{padding:6px 12px;font-size:13px}
 #look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr));padding:14px;gap:10px}
+#look-grid h3{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:#eeeef2}
+#look-grid h3:not(:first-child){margin-top:10px}
+#look-grid h3::before{content:"";width:42px;height:12px;border-radius:4px;background:var(--palette)}
+#look-grid h3::after{content:"";height:1px;flex:1;background:#414144}
 #look-grid button{display:flex;flex-direction:column;align-items:stretch;min-width:0;overflow:hidden;padding:0 0 10px;border-radius:12px;text-align:left;background:#303033;border-color:#49494d;word-break:normal}
 #look-grid button:hover,#look-grid button[aria-pressed=true]{border-color:#94ccff;background:#22394f}
 #look-grid button[aria-pressed=true]{box-shadow:0 0 0 1px #94ccff}
@@ -158,38 +162,53 @@ small{display:block;color:#bcbcc1;line-height:1.6;margin-top:18px;font-size:13px
 </dialog>
 <script>
 const $=id=>document.getElementById(id);
-const movieLooks=[
- ["Neon Cyberpunk","neon cyberpunk palette with electric cyan and magenta","시안과 마젠타 네온이 교차하는 사이버펑크 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-GkRmhg1hYBfzWXWKYLna.jpg"],
- ["Desert Gold","dusty desert gold and sun-baked ochre palette","먼지 낀 황금빛과 햇볕에 바랜 황토색","https://pikaso.cdnpk.net/public/production/prompt-templates/image-MXFozRJSX9FQ4V5Qt2c7.jpg"],
- ["Cold Space","cold blue-gray science-fiction palette","차가운 청회색 SF 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-A6kocVRDAZ8I19Ryl3JV.jpg"],
- ["Green-tinted digital","green-tinted digital thriller look","녹색이 감도는 디지털 스릴러 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-GqXn77uDr9ZxKxm3mUBc.jpg"],
- ["Near future warmth","warm, clean near-future production design","따뜻하고 정돈된 근미래 미술","https://pikaso.cdnpk.net/public/production/prompt-templates/image-lQw1QzNqtgMiLQFLX3HC.jpg"],
- ["Cold Minimalism","cool restrained colors and minimal visual design","차갑고 절제된 색과 미니멀한 화면","https://pikaso.cdnpk.net/public/production/prompt-templates/image-oS9blts2VACwwNUvOfya.jpg"],
- ["Futuristic Neon Blue","futuristic electric blue neon palette","전기빛 블루 네온의 미래적 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-Xm0GLN9RojiZYUfKAyn2.jpg"],
- ["Contemplative sci-fi","muted contemplative science-fiction mood","저채도의 사색적인 SF 분위기","https://pikaso.cdnpk.net/public/production/prompt-templates/image-h3zrhME2R82ezXUY4gm6.jpg"],
- ["Warm Whimsy","warm nostalgic palette with a whimsical tone","따뜻하고 기발한 향수를 주는 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-Iycu9GnO7gzdSd2vV9og.jpg"],
- ["Pastel symmetrical","pastel colors and deliberate symmetry","파스텔 색감과 정교한 대칭 구도","https://pikaso.cdnpk.net/public/production/prompt-templates/image-CUg3CEyo75Jnb1Lyd88v.jpg"],
- ["Dreamlike memories","hazy, desaturated memory-like atmosphere","흐릿하고 채도가 낮은 기억 같은 분위기","https://pikaso.cdnpk.net/public/production/prompt-templates/image-BjqREmkK3FR2iFY6r9KW.jpg"],
- ["Sun-drenched summer","sun-drenched summer palette with honeyed highlights","꿀빛 하이라이트가 감도는 한여름 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-RqfnpIUceGEw4eVpPKt2.jpg"],
- ["Saturated Apocaliptic Desert","saturated apocalyptic desert palette with scorched orange tones","그을린 주황색과 높은 채도의 종말적 사막 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-m2ZWUeld02Q5YG7oRwTc.jpg"],
- ["Controlled Tension","restrained thriller color and precise framing with simmering tension","절제된 색과 정밀한 구도로 조성한 긴장감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-OPELy1o3sBpHOgumugtE.jpg"],
- ["Desaturated dread","desaturated horror atmosphere with oppressive shadows","억눌린 그림자와 저채도의 공포 분위기","https://pikaso.cdnpk.net/public/production/prompt-templates/image-3qxxZJE1M3ddYkEcQwrK.jpg"],
- ["Digital Nightscape","digital nightscape with cool urban practical lights","차가운 도시 광원이 보이는 디지털 야경","https://pikaso.cdnpk.net/public/production/prompt-templates/image-g0UhE4FDrOuM680W6HE7.jpg"],
- ["Desaturated trenches","desaturated trench-war look with muddy earth tones","탁한 흙빛과 저채도의 참호 영화 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-wPF8vys1ZdLHfPm6Et8p.jpg"],
- ["High contrast BW","high-contrast black-and-white cinema grade","명암이 강한 흑백 영화 색보정","https://pikaso.cdnpk.net/public/production/prompt-templates/image-cam7RONqxAECK14NJraJ.jpg"],
- ["Cold Wilderness","cold wilderness palette with muted greens and blues","녹색과 파란색을 절제한 차가운 야생의 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-52OPT4lKd9GHnjMjZmIg.jpg"],
- ["Golden Ancient Rome","golden historical epic palette with warm stone and sunlight","따뜻한 석재와 햇빛이 어우러진 황금빛 고대 시대극","https://pikaso.cdnpk.net/public/production/prompt-templates/image-TBBFOWuYa5Vyi5w6oA7s.jpg"],
- ["Overexposed Folk","overexposed folk-cinema look with bleached daylight","햇빛에 바랜 듯 노출을 높인 포크 영화 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-UT0f8hRZFTOsmraqIHBW.jpg"],
- ["Soft Warmth","soft warm cinema palette with gentle highlights","하이라이트가 은은한 따뜻한 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-gusi4d0kiDkpCDjv7VA9.jpg"],
- ["Controlled Modern","precise modern cinematic look with neutral color and measured contrast","중립 색감과 절제된 대비의 현대적 영화 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-20ALDuOej0PhZ91Kf1v1.jpg"],
- ["Soft Countryside","soft pastoral colors with muted greens and creamy daylight","차분한 녹색과 부드러운 주광의 전원 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-kAIlu0J4SUT6coupycPS.jpg"],
- ["Candlelit Period","candlelit period look with amber highlights and deep shadows","황금빛 촛불과 깊은 그림자의 시대극 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-T6QvgetwQ55GqztHuIZR.jpg"],
- ["Muted elegance","muted elegant color palette with delicate tonal separation","섬세한 계조와 절제된 우아한 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-VVlga3NUf1ZhFilqgqkZ.jpg"],
- ["Documentary Natural","natural documentary look with realistic colors and available light","현장광과 사실적인 색의 다큐멘터리 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-uDBpUFwqZmbqCCvSAzzN.jpg"],
- ["Saturated Pop Culture","bold saturated pop-culture palette with punchy primary colors","원색이 선명하고 채도가 높은 팝 컬처 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-xMgRU5iul9wbKs741ixp.jpg"],
- ["Symmetrical Precision","precise bilateral symmetry and carefully balanced geometry","좌우 대칭과 정교한 기하 배치","https://pikaso.cdnpk.net/public/production/prompt-templates/image-KFX6ky3j4oT103YazHqd.jpg"],
- ["Warm Wonder","warm cinematic wonder with golden glow and gentle contrast","황금빛과 부드러운 대비로 표현한 따뜻한 경이로움","https://pikaso.cdnpk.net/public/production/prompt-templates/image-OcvPyFtHhUbjvFoUO4ef.jpg"],
+const movieLookGroups=[
+ {label:'크림 · 파스텔',swatches:["#fff1dd","#f5ccbc","#c6d5df"],looks:[
+  ["Overexposed Folk","overexposed folk-cinema look with bleached daylight","햇빛에 바랜 듯 노출을 높인 포크 영화 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-UT0f8hRZFTOsmraqIHBW.jpg"],
+  ["Pastel symmetrical","pastel colors and deliberate symmetry","파스텔 색감과 정교한 대칭 구도","https://pikaso.cdnpk.net/public/production/prompt-templates/image-CUg3CEyo75Jnb1Lyd88v.jpg"],
+  ["Near future warmth","warm, clean near-future production design","따뜻하고 정돈된 근미래 미술","https://pikaso.cdnpk.net/public/production/prompt-templates/image-lQw1QzNqtgMiLQFLX3HC.jpg"],
+  ["Soft Warmth","soft warm cinema palette with gentle highlights","하이라이트가 은은한 따뜻한 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-gusi4d0kiDkpCDjv7VA9.jpg"],
+ ]},
+ {label:'옐로 · 골드',swatches:["#ffe4a0","#e9bb59","#bb8740"],looks:[
+  ["Sun-drenched summer","sun-drenched summer palette with honeyed highlights","꿀빛 하이라이트가 감도는 한여름 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-RqfnpIUceGEw4eVpPKt2.jpg"],
+  ["Saturated Pop Culture","bold saturated pop-culture palette with punchy primary colors","원색이 선명하고 채도가 높은 팝 컬처 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-xMgRU5iul9wbKs741ixp.jpg"],
+  ["Desert Gold","dusty desert gold and sun-baked ochre palette","먼지 낀 황금빛과 햇볕에 바랜 황토색","https://pikaso.cdnpk.net/public/production/prompt-templates/image-MXFozRJSX9FQ4V5Qt2c7.jpg"],
+  ["Golden Ancient Rome","golden historical epic palette with warm stone and sunlight","따뜻한 석재와 햇빛이 어우러진 황금빛 고대 시대극","https://pikaso.cdnpk.net/public/production/prompt-templates/image-TBBFOWuYa5Vyi5w6oA7s.jpg"],
+ ]},
+ {label:'오렌지 · 앰버',swatches:["#f69339","#d17b33","#914923"],looks:[
+  ["Saturated Apocaliptic Desert","saturated apocalyptic desert palette with scorched orange tones","그을린 주황색과 높은 채도의 종말적 사막 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-m2ZWUeld02Q5YG7oRwTc.jpg"],
+  ["Warm Wonder","warm cinematic wonder with golden glow and gentle contrast","황금빛과 부드러운 대비로 표현한 따뜻한 경이로움","https://pikaso.cdnpk.net/public/production/prompt-templates/image-OcvPyFtHhUbjvFoUO4ef.jpg"],
+  ["Warm Whimsy","warm nostalgic palette with a whimsical tone","따뜻하고 기발한 향수를 주는 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-Iycu9GnO7gzdSd2vV9og.jpg"],
+  ["Candlelit Period","candlelit period look with amber highlights and deep shadows","황금빛 촛불과 깊은 그림자의 시대극 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-T6QvgetwQ55GqztHuIZR.jpg"],
+ ]},
+ {label:'올리브 · 그린',swatches:["#b5aa75","#7c8f55","#309e60"],looks:[
+  ["Controlled Tension","restrained thriller color and precise framing with simmering tension","절제된 색과 정밀한 구도로 조성한 긴장감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-OPELy1o3sBpHOgumugtE.jpg"],
+  ["Desaturated trenches","desaturated trench-war look with muddy earth tones","탁한 흙빛과 저채도의 참호 영화 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-wPF8vys1ZdLHfPm6Et8p.jpg"],
+  ["Soft Countryside","soft pastoral colors with muted greens and creamy daylight","차분한 녹색과 부드러운 주광의 전원 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-kAIlu0J4SUT6coupycPS.jpg"],
+  ["Green-tinted digital","green-tinted digital thriller look","녹색이 감도는 디지털 스릴러 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-GqXn77uDr9ZxKxm3mUBc.jpg"],
+ ]},
+ {label:'청록 · 블루그레이',swatches:["#aed7da","#699eae","#567789"],looks:[
+  ["Cold Wilderness","cold wilderness palette with muted greens and blues","녹색과 파란색을 절제한 차가운 야생의 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-52OPT4lKd9GHnjMjZmIg.jpg"],
+  ["Symmetrical Precision","precise bilateral symmetry and carefully balanced geometry","좌우 대칭과 정교한 기하 배치","https://pikaso.cdnpk.net/public/production/prompt-templates/image-KFX6ky3j4oT103YazHqd.jpg"],
+  ["Cold Space","cold blue-gray science-fiction palette","차가운 청회색 SF 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-A6kocVRDAZ8I19Ryl3JV.jpg"],
+  ["Contemplative sci-fi","muted contemplative science-fiction mood","저채도의 사색적인 SF 분위기","https://pikaso.cdnpk.net/public/production/prompt-templates/image-h3zrhME2R82ezXUY4gm6.jpg"],
+ ]},
+ {label:'딥 블루 · 네온',swatches:["#385994","#26bbdf","#bb6abc"],looks:[
+  ["Cold Minimalism","cool restrained colors and minimal visual design","차갑고 절제된 색과 미니멀한 화면","https://pikaso.cdnpk.net/public/production/prompt-templates/image-oS9blts2VACwwNUvOfya.jpg"],
+  ["Digital Nightscape","digital nightscape with cool urban practical lights","차가운 도시 광원이 보이는 디지털 야경","https://pikaso.cdnpk.net/public/production/prompt-templates/image-g0UhE4FDrOuM680W6HE7.jpg"],
+  ["Futuristic Neon Blue","futuristic electric blue neon palette","전기빛 블루 네온의 미래적 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-Xm0GLN9RojiZYUfKAyn2.jpg"],
+  ["Neon Cyberpunk","neon cyberpunk palette with electric cyan and magenta","시안과 마젠타 네온이 교차하는 사이버펑크 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-GkRmhg1hYBfzWXWKYLna.jpg"],
+ ]},
+ {label:'뉴트럴 · 흑백',swatches:["#dbd8ce","#929695","#4c5054"],looks:[
+  ["Documentary Natural","natural documentary look with realistic colors and available light","현장광과 사실적인 색의 다큐멘터리 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-uDBpUFwqZmbqCCvSAzzN.jpg"],
+  ["Muted elegance","muted elegant color palette with delicate tonal separation","섬세한 계조와 절제된 우아한 색감","https://pikaso.cdnpk.net/public/production/prompt-templates/image-VVlga3NUf1ZhFilqgqkZ.jpg"],
+  ["Controlled Modern","precise modern cinematic look with neutral color and measured contrast","중립 색감과 절제된 대비의 현대적 영화 룩","https://pikaso.cdnpk.net/public/production/prompt-templates/image-20ALDuOej0PhZ91Kf1v1.jpg"],
+  ["Dreamlike memories","hazy, desaturated memory-like atmosphere","흐릿하고 채도가 낮은 기억 같은 분위기","https://pikaso.cdnpk.net/public/production/prompt-templates/image-BjqREmkK3FR2iFY6r9KW.jpg"],
+  ["Desaturated dread","desaturated horror atmosphere with oppressive shadows","억눌린 그림자와 저채도의 공포 분위기","https://pikaso.cdnpk.net/public/production/prompt-templates/image-3qxxZJE1M3ddYkEcQwrK.jpg"],
+  ["High contrast BW","high-contrast black-and-white cinema grade","명암이 강한 흑백 영화 색보정","https://pikaso.cdnpk.net/public/production/prompt-templates/image-cam7RONqxAECK14NJraJ.jpg"],
+ ]},
 ];
+const movieLooks=movieLookGroups.flatMap(group=>group.looks);
 const bodies=(label,...models)=>({label,items:models.map(model=>model+'|shot on '+model)});
 const fields=[
 ['샷 크기','카우보이 샷|Cowboy Shot','익스트림 롱 샷|Extreme Long Shot','롱 샷|Long Shot','와이드 샷|Wide Shot','풀 샷|Full Shot','미디엄 풀 샷|Medium Full Shot','미디엄 샷|Medium Shot','미디엄 클로즈업|Medium Close-Up','클로즈업|Close-Up','익스트림 클로즈업|Extreme Close-Up','디테일 샷|Detail Shot','투 샷|Two Shot','오버 더 숄더 샷|Over-the-Shoulder Shot'],
@@ -246,7 +265,9 @@ const fields=[
   '흑백|Black and White','세피아|Sepia Tone','매트 블랙|matte grade with gently lifted blacks',
   '실버 블리치|cool silver highlights, restrained saturation and dense blacks',
   '저조도 누아르|low-key noir grade, deep blacks and narrow bands of bright highlights']}],
-['무비룩',...movieLooks.map(([name,description])=>name+'|'+description)],
+['무비룩',...movieLookGroups.map(({label,looks})=>({
+ label,items:looks.map(([name,description])=>name+'|'+description)
+}))],
 ['카메라 바디',
  bodies('시네마 · ARRI','ARRI ALEXA 35','ARRI ALEXA Mini LF','ARRI ALEXA LF'),
  bodies('시네마 · Sony','Sony VENICE 2','Sony BURANO','Sony FX6','Sony FX3'),
@@ -315,21 +336,28 @@ $('look-none').onclick=()=>chooseMovieLook('');
 $('look-preview').onclick=()=>{
  const grid=$('look-grid');
  if(!grid.childElementCount){
-  for(const [name,value,caption,url] of movieLooks){
-   const card=document.createElement('button');
-   card.type='button';
-   const img=document.createElement('img');
-   img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
-   img.onerror=()=>img.remove();
-   img.src=url;
-   const title=document.createElement('b'),note=document.createElement('small');
-   title.textContent=name;note.textContent=caption;
-   card.append(img,title,note);
-   card.onclick=()=>chooseMovieLook(value);
-   grid.append(card);
+  for(const {label,swatches:[a,b,c],looks} of movieLookGroups){
+   const heading=document.createElement('h3');
+   heading.textContent=label;
+   heading.style.setProperty('--palette',`linear-gradient(90deg,${a} 33.33%,${b} 33.33% 66.67%,${c} 66.67%)`);
+   grid.append(heading);
+   for(const [name,value,caption,url] of looks){
+    const card=document.createElement('button');
+    card.type='button';
+    card.value=value;
+    const img=document.createElement('img');
+    img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';
+    img.onerror=()=>img.remove();
+    img.src=url;
+    const title=document.createElement('b'),note=document.createElement('small');
+    title.textContent=name;note.textContent=caption;
+    card.append(img,title,note);
+    card.onclick=()=>chooseMovieLook(value);
+    grid.append(card);
+   }
   }
  }
- Array.from(grid.children).forEach((card,i)=>card.setAttribute('aria-pressed',String(movieLooks[i][1]===movieSelect.value)));
+ for(const card of grid.querySelectorAll('button'))card.setAttribute('aria-pressed',String(card.value===movieSelect.value));
  lookDialog.showModal();
  const current=grid.querySelector('[aria-pressed=true]');
  if(current)current.scrollIntoView({block:'center'});
