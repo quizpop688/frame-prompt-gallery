@@ -19,6 +19,10 @@ textarea,select,input[type=text]{display:block;background:#3a3a3c;color:white;bo
 textarea{font-size:16px;line-height:1.5;resize:vertical;margin-bottom:24px;min-height:74px}
 select{height:50px;font-size:14px;cursor:pointer}
 #settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+#settings label:first-child{grid-column:1/-1}
+#settings label{min-width:0;align-self:end;container-type:inline-size}
+#settings label span{font-size:12px;color:#bcbcc1;font-weight:400;white-space:nowrap}
+@container(max-width:165px){#settings label span{display:block}}
 .tick,.row{display:flex;align-items:center;gap:10px}
 .tick{font-weight:400;margin:10px 0;cursor:pointer}
 input[type=checkbox]{width:18px;height:18px;accent-color:#148afc;flex:none}
@@ -131,6 +135,13 @@ const fields=[
  '3/4 후면 (좌)|Rear three-quarter view from the subject’s left',
  '3/4 후면 (우)|Rear three-quarter view from the subject’s right',
  '눈높이|Eye-Level Angle','로우 앵글|Low Angle','하이 앵글|High Angle','탑 뷰|Top-Down View','버드 아이 뷰|Bird’s-Eye View','웜 아이 뷰|Worm’s-Eye View','더치 앵글|Dutch Angle'],
+['인물 얼굴 방향','반측면|three-quarter view of the face',
+ '반측면 (좌)|three-quarter face, head turned toward the subject’s own left',
+ '반측면 (우)|three-quarter face, head turned toward the subject’s own right',
+ '정면|face looking straight at the camera','측면|face in full profile','후면|back of the head facing the camera',
+ '3/4 후면|rear three-quarter view of the head',
+ '3/4 후면 (좌)|rear three-quarter view of the head, face turned toward the subject’s own left',
+ '3/4 후면 (우)|rear three-quarter view of the head, face turned toward the subject’s own right'],
 ['렌즈','85mm 인물|85mm Portrait Lens','14mm 초광각|14mm Ultra-Wide Lens','18mm 초광각|18mm Ultra-Wide Lens','24mm 광각|24mm Wide-Angle Lens','28mm 광각|28mm Wide-Angle Lens','35mm 광각|35mm Wide-Angle Lens','50mm 표준|50mm Standard Lens','70mm 준망원|70mm Short Telephoto Lens','100mm 매크로|100mm Macro Lens','135mm 망원|135mm Telephoto Lens','200mm 망원|200mm Telephoto Lens','어안 렌즈|Fisheye Lens','아나모픽 렌즈|Anamorphic Lens','틸트 시프트|Tilt-Shift Lens'],
 ['조리개',...[2.8,1,1.2,1.4,1.8,2,4,5.6,8,11,16,22].map(n=>'f/'+n+' 조리개|f/'+n+' Aperture')],
 ['조명','바운스 조명|Bounce Lighting','자연광|Natural Light','부드러운 조명|Soft Lighting','강한 직사광|Hard Lighting','정면광|Front Lighting','측면광|Side Lighting','역광|Backlighting','림 라이트|Rim Lighting','탑 라이트|Top Lighting','렘브란트 조명|Rembrandt Lighting','버터플라이 조명|Butterfly Lighting','분할 조명|Split Lighting','삼점 조명|Three-Point Lighting','하이 키|High-Key Lighting','로우 키|Low-Key Lighting','볼류메트릭 조명|Volumetric Lighting','네온 조명|Neon Lighting','골든 아워|Golden Hour Lighting'],
@@ -138,15 +149,15 @@ const fields=[
 ['필름 룩','깨끗한 디지털 시네마|Clean Digital Cinema','35mm 필름|35mm Film Look','16mm 필름|16mm Film Look','슈퍼 8|Super 8 Film Look','아날로그 필름|Analog Film Look','필름 그레인|Fine Film Grain','빈티지 필름|Vintage Film Look','필름 누아르|Film Noir','블리치 바이패스|Bleach Bypass','즉석 필름|Instant Film Look','코닥 포트라 400|Kodak Portra 400','코닥 비전3 500T|Kodak Vision3 500T','후지 벨비아|Fujifilm Velvia'],
 ['화면비','가로 16:9|16:9 Widescreen Aspect Ratio','세로 9:16|9:16 Vertical Aspect Ratio','정사각형 1:1|1:1 Square Aspect Ratio','가로 4:3|4:3 Aspect Ratio','세로 4:5|4:5 Portrait Aspect Ratio','가로 3:2|3:2 Aspect Ratio','세로 2:3|2:3 Portrait Aspect Ratio','세로 3:4|3:4 Portrait Aspect Ratio','시네마 21:9|21:9 Cinematic Aspect Ratio','시네마 2.39:1|2.39:1 Cinematic Aspect Ratio']
 ];
-const defaults={'렌즈':'50mm Standard Lens','조리개':'f/1 Aperture','조명':'Natural Light','색감':'5600K Daylight'};
+const defaults={'인물 얼굴 방향':'','렌즈':'50mm Standard Lens','조리개':'f/1 Aperture','조명':'Natural Light','색감':'5600K Daylight'};
 const selects=fields.map(([name,...items])=>{
  const label=document.createElement('label'),select=document.createElement('select');
  label.append(name,select);
- if(name==='카메라 각도'){
+ if(name==='카메라 각도'||name==='인물 얼굴 방향'){
+  const face=name==='인물 얼굴 방향';
   const hint=document.createElement('span');
-  hint.textContent=' (화면 기준)';
-  hint.title='좌는 화면 왼쪽, 우는 화면 오른쪽을 향합니다.';
-  hint.style.cssText='font-size:12px;color:#bcbcc1;font-weight:400';
+  hint.textContent=face?' (인물 기준)':' (화면 기준)';
+  hint.title=face?'인물 본인의 왼쪽과 오른쪽을 기준으로 얼굴 방향만 지정합니다.':'좌는 화면 왼쪽, 우는 화면 오른쪽을 향합니다.';
   label.insertBefore(hint,select);
  }
  for(const item of [...items,'선택 안 함|'])select.add(new Option(...item.split('|')));
@@ -155,7 +166,9 @@ const selects=fields.map(([name,...items])=>{
  $('settings').append(label);return select;
 });
 const terms=new Set();
-// Keep saved angle values stable and describe the visible direction when generating text.
+// Keep the original eight choices in their saved order, with face direction stored separately.
+const faceSelect=selects[2];
+const cameraSelects=selects.filter(select=>select!==faceSelect);
 function screenAngle(value){
  const match=/^(Front|Rear) three-quarter view from the subject’s (left|right)$/.exec(value);
  if(!match)return value;
@@ -164,7 +177,8 @@ function screenAngle(value){
  return view+' three-quarter view, '+pose+' toward the '+side+' edge of the frame (screen-'+side+'), nose pointing toward the '+side+' side of the image';
 }
 function buildPrompt(item){
- const parts=[item.subject,item.environment,...item.choices.map((value,i)=>i===1?screenAngle(value):value),...item.terms];
+ const [shot,angle,...rest]=item.choices;
+ const parts=[item.subject,item.environment,shot,screenAngle(angle),item.faceDirection??'',...rest,...item.terms];
  if(item.skin)parts.push('natural ivory skin, fine natural pores, realistic skin microtexture, strand-level hair detail, completely beard-free facial skin, no stubble, no beard shadow, no shaving marks');
  if(item.anatomy)parts.push('anatomically accurate hands, natural finger proportions, consistent facial and body proportions');
  const result=parts.map(x=>x.trim().replace(/[,\s]+$/,'')).filter(Boolean).join(', ');
@@ -233,11 +247,13 @@ async function copyPreset(item){
 const storageKey='prompt-studio.presets.v1';
 function snapshot(){
  return {subject:$('subject').value,environment:$('environment').value,
- choices:selects.map(s=>s.value),skin:$('skin').checked,anatomy:$('anatomy').checked,terms:[...terms]};
+ choices:cameraSelects.map(s=>s.value),faceDirection:faceSelect.value,
+ skin:$('skin').checked,anatomy:$('anatomy').checked,terms:[...terms]};
 }
 function loadPreset(item){
  $('subject').value=item.subject;$('environment').value=item.environment;
- selects.forEach((s,i)=>{s.value=item.choices[i];if(s.selectedIndex<0)s.value=s.dataset.initial});
+ cameraSelects.forEach((s,i)=>{s.value=item.choices[i];if(s.selectedIndex<0)s.value=s.dataset.initial});
+ faceSelect.value=item.faceDirection??'';
  $('skin').checked=item.skin;$('anatomy').checked=item.anatomy;
  terms.clear();item.terms.forEach(t=>terms.add(t));$('extra').value='';
  $('presetName').value=item.name;refresh();
